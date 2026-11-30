@@ -26,5 +26,3 @@
 - График: 08:00–00:00 ежедневно
 - Telegram: https://t.me/+1J1v0XCKzLVkZjUy
 - Личные сообщения: https://t.me/KITvaape (@KITvaape)
-
-> На сайте добавлена пометка 18+.
