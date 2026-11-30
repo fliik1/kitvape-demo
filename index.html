@@ -7,7 +7,7 @@
   <meta name="description" content="Кит — вейп-шоп на Надежде 5. Ежедневно с 08:00 до 00:00. Напишите в Telegram @KITvaape.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       document.documentElement.classList.add('js-motion');
@@ -27,8 +27,8 @@
       --accent-deep: #2f7de1;
       --white: #ffffff;
       --radius: 24px;
-      --font-body: 'Onest', system-ui, sans-serif;
-      --font-display: 'Prata', Georgia, serif;
+      --font-body: 'Manrope', system-ui, sans-serif;
+      --font-display: 'Manrope', system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 100px; }
@@ -36,7 +36,8 @@
       margin: 0;
       color: var(--text);
       font-family: var(--font-body);
-      line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.7;
       background:
         radial-gradient(900px 500px at 15% -10%, rgba(77, 168, 255, 0.22), transparent 65%),
         radial-gradient(800px 500px at 85% 0%, rgba(143, 211, 255, 0.12), transparent 60%),
@@ -77,7 +78,7 @@
     }
     .logo {
       display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: 0;
+      font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
     }
     .logo-mark {
       width: 34px; height: 34px; flex: none; color: var(--accent);
@@ -137,10 +138,10 @@
     .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .8; }
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(58px, 8.5vw, 112px);
-      line-height: 0.94;
-      letter-spacing: -0.02em;
-      font-weight: 400;
+      font-size: clamp(56px, 8vw, 104px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      font-weight: 800;
       margin-bottom: 24px;
       color: var(--white);
     }
@@ -148,8 +149,8 @@
       display: block;
       font-family: var(--font-body);
       font-size: clamp(16px, 2vw, 24px);
-      line-height: 1.4;
-      letter-spacing: 0.01em;
+      line-height: 1.45;
+      letter-spacing: 0;
       font-weight: 500;
       color: #cfeaff;
       margin-top: 18px;
@@ -195,7 +196,7 @@
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     .hero-card p { font-size: 14px; color: #dcecff; }
-    .hero-card strong { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 6px; }
+    .hero-card strong { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 6px; letter-spacing: -0.02em; }
     .whale-mark {
       position: absolute; top: 24px; right: 24px; z-index: 1;
       width: 120px; height: 120px; color: rgba(255,255,255,.8);
@@ -212,7 +213,7 @@
     .section h2 {
       font-family: var(--font-display);
       font-size: clamp(32px, 4.4vw, 54px);
-      line-height: 1.12; letter-spacing: -0.01em; font-weight: 400; color: var(--white);
+      line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; color: var(--white);
     }
     .section-head p { margin-top: 16px; color: var(--muted); font-size: 16px; }
 
@@ -230,7 +231,7 @@
       color: var(--accent); background: rgba(143,211,255,.1); border: 1px solid rgba(143,211,255,.14);
     }
     .card-icon svg { width: 26px; height: 26px; }
-    .card h3 { font-size: 21px; font-weight: 600; margin-bottom: 10px; color: var(--white); letter-spacing: -0.01em; }
+    .card h3 { font-size: 21px; font-weight: 700; margin-bottom: 10px; color: var(--white); letter-spacing: -0.02em; }
     .card p { color: var(--muted); font-size: 15px; }
 
     .feature-band {
