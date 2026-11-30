@@ -81,7 +81,8 @@
       font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
     }
     .logo-mark {
-      width: 34px; height: 34px; flex: none; color: var(--accent);
+      height: 82px; width: auto; flex: none; display: block;
+      border-radius: 10px;
     }
     .nav { display: flex; gap: 28px; align-items: center; }
     .nav a {
@@ -329,7 +330,7 @@
       html { scroll-padding-top: 108px; }
       .container { width: min(1180px, calc(100% - 28px)); }
       .logo { font-size: 22px; }
-      .logo-mark { width: 30px; height: 30px; }
+      .logo-mark { height: 64px; }
       .site-header .btn { padding: 9px 13px; font-size: 11px; }
       .nav { gap: 2px 14px; }
       .nav a { font-size: 10px; letter-spacing: 0.04em; }
@@ -359,11 +360,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="logo" href="#hero" aria-label="Кит — на главную">
-        <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M8 36c6 8 15 12 27 12 10 0 17-3 21-8 2 5 1 10-2 14-5-3-9-4-12-4 0 4-3 8-8 10 1-6-1-10-5-13-10 1-18-2-21-11Z" fill="currentColor" opacity=".9"/>
-          <path d="M12 34c4-10 13-16 27-16 11 0 19 4 23 12-5 5-12 8-23 8-12 0-21-1-27-4Z" fill="currentColor"/>
-          <circle cx="24" cy="29" r="1.8" fill="#041225"/>
-        </svg>
+        <img class="logo-mark" src="photos/logo-kit.png" alt="">
         <span>Кит</span>
       </a>
       <nav class="nav" aria-label="Навигация">
