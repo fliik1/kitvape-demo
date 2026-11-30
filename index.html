@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кит — вейп-шоп</title>
+  <meta name="description" content="Кит — вейп-шоп на Надежде 5. Ежедневно с 08:00 до 00:00. Напишите в Telegram @KITvaape.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <script>
+    if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-motion');
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #041225;
+      --bg-deep: #020b18;
+      --surface: rgba(10, 34, 66, 0.55);
+      --surface-solid: #0a2140;
+      --text: #edf5ff;
+      --muted: #9cb6d3;
+      --line: rgba(143, 211, 255, 0.16);
+      --line-strong: rgba(143, 211, 255, 0.32);
+      --accent: #8fd3ff;
+      --accent-deep: #2f7de1;
+      --white: #ffffff;
+      --radius: 24px;
+      --font-body: 'Onest', system-ui, sans-serif;
+      --font-display: 'Prata', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(77, 168, 255, 0.22), transparent 65%),
+        radial-gradient(800px 500px at 85% 0%, rgba(143, 211, 255, 0.12), transparent 60%),
+        radial-gradient(700px 500px at 50% 110%, rgba(47, 125, 225, 0.18), transparent 65%),
+        linear-gradient(180deg, #061a33 0%, var(--bg) 45%, var(--bg-deep) 100%);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(4, 18, 37, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 20px 0;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: 0;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; flex: none; color: var(--accent);
+    }
+    .nav { display: flex; gap: 28px; align-items: center; }
+    .nav a {
+      color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .nav a:hover { color: var(--white); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #eaf6ff 0%, #8fd3ff 100%);
+      color: #04203f;
+      box-shadow: 0 12px 30px rgba(143, 211, 255, 0.2);
+    }
+    .btn-primary:hover { box-shadow: 0 16px 36px rgba(143, 211, 255, 0.28); }
+    .btn-ghost {
+      border: 1px solid var(--line-strong); color: var(--text); background: rgba(255,255,255,0.02);
+    }
+    .btn-ghost:hover { border-color: rgba(143, 211, 255, 0.55); background: rgba(143, 211, 255, 0.06); }
+
+    .hero {
+      position: relative; padding: 148px 0 88px; overflow: clip;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(2,11,24,0.15) 0%, rgba(4,18,37,0.2) 40%, rgba(4,18,37,0.95) 100%),
+        url("photos/photo-01.jpg") center/cover no-repeat;
+      opacity: 0.38;
+      transform: scale(1.02);
+    }
+    .hero::after {
+      content: "";
+      position: absolute; width: 700px; height: 700px; right: -180px; top: -120px;
+      background: radial-gradient(circle, rgba(143, 211, 255, 0.22), transparent 68%);
+      filter: blur(8px); pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .8; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(58px, 8.5vw, 112px);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero h1 span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: clamp(16px, 2vw, 24px);
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      font-weight: 500;
+      color: #cfeaff;
+      margin-top: 18px;
+      max-width: 22ch;
+    }
+    .hero-lead {
+      max-width: 600px; font-size: 17px; color: var(--muted); margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 24px 36px; padding-top: 28px; border-top: 1px solid var(--line);
+    }
+    .meta-item { min-width: 140px; }
+    .meta-label { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #7fa3c8; margin-bottom: 6px; }
+    .meta-value { font-size: 15px; font-weight: 600; color: var(--text); }
+    .meta-value a { color: var(--white); text-decoration: underline; text-decoration-color: rgba(143,211,255,.35); text-underline-offset: 4px; }
+    .meta-value a:hover { color: var(--accent); }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px;
+      border-radius: 32px;
+      background: linear-gradient(160deg, rgba(143,211,255,.18), rgba(255,255,255,.02) 45%, rgba(47,125,225,.12));
+      border: 1px solid rgba(143,211,255,.18);
+      backdrop-filter: blur(6px);
+    }
+    .hero-visual-inner {
+      position: relative; overflow: hidden; border-radius: 24px; min-height: 480px;
+      background: #082038;
+    }
+    .hero-visual-inner img {
+      width: 100%; height: 100%; min-height: 480px; object-fit: cover;
+      filter: saturate(0.85) brightness(0.82) contrast(1.05);
+    }
+    .hero-visual-inner::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(4,18,37,0.05) 20%, rgba(4,18,37,0.25) 55%, rgba(4,18,37,0.75) 100%);
+    }
+    .hero-card {
+      position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 1;
+      padding: 22px; border-radius: 20px;
+      background: rgba(7, 28, 54, 0.55); border: 1px solid rgba(143,211,255,.18);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-card p { font-size: 14px; color: #dcecff; }
+    .hero-card strong { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 6px; }
+    .whale-mark {
+      position: absolute; top: 24px; right: 24px; z-index: 1;
+      width: 120px; height: 120px; color: rgba(255,255,255,.8);
+      filter: drop-shadow(0 10px 30px rgba(143,211,255,.25));
+    }
+
+    .section { padding: 96px 0; position: relative; }
+    .section-dark { background: linear-gradient(180deg, rgba(255,255,255,.015), rgba(255,255,255,0)); }
+    .section-head { margin-bottom: 42px; max-width: 720px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head.center .eyebrow { justify-content: center; }
+    .section-head.center .eyebrow::before { display: none; }
+    .section-head.center .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .8; }
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 54px);
+      line-height: 1.12; letter-spacing: -0.01em; font-weight: 400; color: var(--white);
+    }
+    .section-head p { margin-top: 16px; color: var(--muted); font-size: 16px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      padding: 30px; border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      transition: transform .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(143,211,255,.3); background: linear-gradient(180deg, rgba(143,211,255,.08), rgba(255,255,255,.02)); }
+    .card-icon {
+      width: 52px; height: 52px; border-radius: 16px; margin-bottom: 22px;
+      display: grid; place-items: center;
+      color: var(--accent); background: rgba(143,211,255,.1); border: 1px solid rgba(143,211,255,.14);
+    }
+    .card-icon svg { width: 26px; height: 26px; }
+    .card h3 { font-size: 21px; font-weight: 600; margin-bottom: 10px; color: var(--white); letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    .feature-band {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch;
+    }
+    .feature-copy {
+      padding: 40px; border-radius: 32px;
+      background: linear-gradient(160deg, rgba(143,211,255,.12), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+    }
+    .feature-copy h2 { margin-bottom: 18px; }
+    .feature-copy > p { color: var(--muted); margin-bottom: 28px; max-width: 58ch; }
+    .check-list { display: grid; gap: 16px; }
+    .check-item { display: flex; gap: 14px; align-items: flex-start; color: #d7e8f8; }
+    .check-item svg { width: 22px; height: 22px; flex: none; color: var(--accent); margin-top: 2px; }
+    .feature-image {
+      position: relative; border-radius: 32px; overflow: hidden; min-height: 420px; border: 1px solid var(--line);
+    }
+    .feature-image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7) brightness(0.78); }
+    .feature-image::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(4,18,37,.1), rgba(4,18,37,.45));
+    }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line);
+      aspect-ratio: 4 / 5; background: #081d35;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease, filter .6s ease;
+      filter: saturate(0.75) brightness(0.8);
+    }
+    .gallery-item:hover img { transform: scale(1.04); filter: saturate(0.95) brightness(0.88); }
+    .gallery-item::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(4,18,37,.45));
+      pointer-events: none;
+    }
+
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    .contact-panel, .contact-cta {
+      padding: 36px; border-radius: 32px; border: 1px solid var(--line);
+    }
+    .contact-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    }
+    .contact-cta {
+      background: linear-gradient(160deg, rgba(143,211,255,.16), rgba(47,125,225,.1) 55%, rgba(255,255,255,.02));
+      display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    }
+    .contact-list { display: grid; gap: 24px; margin-top: 28px; }
+    .contact-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7fa3c8; margin-bottom: 8px; }
+    .contact-value { font-size: 20px; font-weight: 600; color: var(--white); line-height: 1.4; }
+    .contact-value a { text-decoration: underline; text-decoration-color: rgba(143,211,255,.35); text-underline-offset: 4px; }
+    .contact-value a:hover { color: var(--accent); }
+    .contact-note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .age-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(143,211,255,.2); color: #cfeaff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      width: fit-content;
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .site-footer {
+      padding: 34px 0 50px; color: #89a4c0; font-size: 14px;
+      border-top: 1px solid rgba(143,211,255,.1);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-inner a:hover { color: var(--white); }
+
+    .js-motion [data-reveal] {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .js-motion [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .feature-band, .contact-wrap { grid-template-columns: 1fr; }
+      .hero-visual-inner, .hero-visual-inner img { min-height: 400px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 110px; }
+      .header-inner { flex-wrap: wrap; gap: 10px 16px; padding: 14px 0 8px; }
+      .site-header .btn { padding: 10px 16px; font-size: 12px; }
+      .nav {
+        order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px;
+      }
+      .nav a { padding: 4px 0; font-size: 11px; font-weight: 500; letter-spacing: 0.05em; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 108px; }
+      .container { width: min(1180px, calc(100% - 28px)); }
+      .logo { font-size: 22px; }
+      .logo-mark { width: 30px; height: 30px; }
+      .site-header .btn { padding: 9px 13px; font-size: 11px; }
+      .nav { gap: 2px 14px; }
+      .nav a { font-size: 10px; letter-spacing: 0.04em; }
+      .hero { padding: 128px 0 64px; }
+      .hero-lead { font-size: 16px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .hero-visual { padding: 12px; border-radius: 24px; }
+      .hero-visual-inner, .hero-visual-inner img { min-height: 320px; }
+      .whale-mark { width: 84px; height: 84px; top: 18px; right: 18px; }
+      .hero-card { left: 16px; right: 16px; bottom: 16px; padding: 18px; }
+      .section { padding: 72px 0; }
+      .feature-copy, .contact-panel, .contact-cta { padding: 28px; border-radius: 24px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery-item { border-radius: 16px; }
+      .contact-value { font-size: 18px; }
+      .cta-actions .btn { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#hero" aria-label="Кит — на главную">
+        <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 36c6 8 15 12 27 12 10 0 17-3 21-8 2 5 1 10-2 14-5-3-9-4-12-4 0 4-3 8-8 10 1-6-1-10-5-13-10 1-18-2-21-11Z" fill="currentColor" opacity=".9"/>
+          <path d="M12 34c4-10 13-16 27-16 11 0 19 4 23 12-5 5-12 8-23 8-12 0-21-1-27-4Z" fill="currentColor"/>
+          <circle cx="24" cy="29" r="1.8" fill="#041225"/>
+        </svg>
+        <span>Кит</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#assortment">Ассортимент</a>
+        <a href="#why">Почему мы</a>
+        <a href="#gallery">Атмосфера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn-primary" href="https://t.me/+1J1v0XCKzLVkZjUy" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div data-reveal>
+          <p class="eyebrow">Вейп-шоп · Надежда 5</p>
+          <h1>Кит<span>Спокойная глубина. Чистый выбор.</span></h1>
+          <p class="hero-lead">Вейп-шоп с аккуратной атмосферой, понятным ассортиментом и внимательным сервисом. Заглядывайте за устройствами, жидкостями и расходниками — мы поможем подобрать подходящий вариант.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/+1J1v0XCKzLVkZjUy" target="_blank" rel="noopener noreferrer">Перейти в Telegram</a>
+            <a class="btn btn-ghost" href="https://t.me/KITvaape" target="_blank" rel="noopener noreferrer">Написать @KITvaape</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <p class="meta-label">Адрес</p>
+              <p class="meta-value">Надежда 5</p>
+            </div>
+            <div class="meta-item">
+              <p class="meta-label">График</p>
+              <p class="meta-value">08:00–00:00 ежедневно</p>
+            </div>
+            <div class="meta-item">
+              <p class="meta-label">Личные сообщения</p>
+              <p class="meta-value"><a href="https://t.me/KITvaape" target="_blank" rel="noopener noreferrer">@KITvaape</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal>
+          <div class="hero-visual-inner">
+            <img src="photos/photo-02.jpg" alt="Синяя океанская атмосфера" width="1600" height="1067" fetchpriority="high" decoding="async">
+            <svg class="whale-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M15 68c11 15 28 23 50 23 18 0 31-6 38-15 4 9 2 18-4 26-9-6-16-8-22-8 0 8-5 15-14 19 2-11-2-19-9-24-19 2-33-4-39-21Z" fill="white" fill-opacity=".22"/>
+              <path d="M22 64c8-19 25-30 51-30 20 0 35 7 43 23-9 10-23 15-43 15-23 0-39-3-51-8Z" fill="white" fill-opacity=".92"/>
+              <circle cx="45" cy="55" r="3" fill="#0B2A4A"/>
+              <path d="M67 76c3 5 8 8 14 8" stroke="rgba(143,211,255,.95)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="hero-card">
+              <strong>Твой спокойный вейп-шоп</strong>
+              <p>Синий, чистый, минималистичный стиль — как кит в глубине: уверенно и без лишнего шума.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="assortment">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Ассортимент</p>
+          <h2>Всё нужное — в одном месте</h2>
+          <p>Подбираем актуальные категории для комфортного выбора. За наличием и деталями удобно писать в Telegram.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4"/><rect x="9" y="15" width="6" height="6" rx="2"/></svg>
+            </div>
+            <h3>Устройства</h3>
+            <p>POD-системы и удобные форматы для повседневного использования — от простых до более продвинутых.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M9 2v3l-4 5v9a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-9l-4-5V2"/><path d="M7 14h10"/></svg>
+            </div>
+            <h3>Жидкости</h3>
+            <p>Разные вкусовые профили и форматы — поможем сориентироваться в выборе под ваши предпочтения.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M7 7h10"/><rect x="6" y="7" width="12" height="15" rx="3"/><path d="M9 12h6"/></svg>
+            </div>
+            <h3>Расходники</h3>
+            <p>Картриджи, испарители и полезные мелочи, чтобы устройство всегда работало как надо.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container feature-band">
+        <div class="feature-copy" data-reveal>
+          <p class="eyebrow">Почему Кит</p>
+          <h2>Место, где выбор ощущается простым</h2>
+          <p>Мы за спокойный сервис и чистую атмосферу. Никакой суеты — только нормальное общение, помощь с подбором и удобный контакт в Telegram.</p>
+          <div class="check-list">
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+              <span>Помогаем подобрать устройство, жидкость или расходники под ваш запрос.</span>
+            </div>
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+              <span>Удобный график — открыты ежедневно с 08:00 до 00:00.</span>
+            </div>
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+              <span>Быстрая связь: Telegram-канал/чат и личные сообщения @KITvaape.</span>
+            </div>
+          </div>
+        </div>
+        <div class="feature-image" data-reveal>
+          <img src="photos/photo-03.jpg" alt="Глубокая синяя текстура воды" loading="lazy" decoding="async" width="1600" height="1067">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="gallery">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow">Атмосфера</p>
+          <h2>Сине-белое настроение Кита</h2>
+          <p>Чистый визуальный стиль, вдохновлённый глубиной моря и спокойствием.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item" data-reveal><img src="photos/photo-04.jpg" alt="Синий градиент" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <div class="gallery-item" data-reveal><img src="photos/photo-05.jpg" alt="Синий цифровой поток" loading="lazy" decoding="async" width="1600" height="1067"></div>
+          <div class="gallery-item" data-reveal><img src="photos/photo-06.jpg" alt="Морской горизонт" loading="lazy" decoding="async" width="1600" height="1067"></div>
+          <div class="gallery-item" data-reveal><img src="photos/photo-08.jpg" alt="Синяя вода" loading="lazy" decoding="async" width="1600" height="1067"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Контакты</p>
+          <h2>Заходите или пишите</h2>
+          <p>Самый быстрый способ связаться — написать в Telegram. Мы на связи и поможем с выбором.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-panel" data-reveal>
+            <div class="age-badge">18+ Продукция для совершеннолетних</div>
+            <div class="contact-list">
+              <div>
+                <p class="contact-label">Адрес</p>
+                <p class="contact-value">Надежда 5</p>
+              </div>
+              <div>
+                <p class="contact-label">График работы</p>
+                <p class="contact-value">08:00–00:00</p>
+                <p class="contact-note">Ежедневно</p>
+              </div>
+              <div>
+                <p class="contact-label">Личные сообщения</p>
+                <p class="contact-value"><a href="https://t.me/KITvaape" target="_blank" rel="noopener noreferrer">@KITvaape</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-cta" data-reveal>
+            <div>
+              <p class="eyebrow">Telegram</p>
+              <h2 style="font-size:clamp(28px,4vw,42px); margin-top:8px;">Напишите нам в пару кликов</h2>
+              <p style="color:var(--muted); margin-top:14px; max-width:34ch;">Задайте вопрос, уточните наличие или попросите помочь с подбором — ответим в Telegram.</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="https://t.me/+1J1v0XCKzLVkZjUy" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+              <a class="btn btn-ghost" href="https://t.me/KITvaape" target="_blank" rel="noopener noreferrer">@KITvaape</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Кит, вейп-шоп</span>
+      <span>Надежда 5 · 08:00–00:00</span>
+      <a href="https://t.me/KITvaape" target="_blank" rel="noopener noreferrer">@KITvaape</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
